@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ActiveSignal {
+  id        Int      @id @default(autoincrement())
+  symbol    String
+  trend     String
+  action    String
+  entry     Float
+  sl        Float
+  tp        Float
+  createdAt DateTime @default(now())
+
+  // To prevent duplicates of the same exact signal, but keeping it simple for now
+}
+
+model TradeStat {
+  id        Int      @id @default(autoincrement())
+  symbol    String
+  trend     String
+  action    String
+  entry     Float
+  sl        Float
+  tp        Float
+  hitType   String   // "TP" or "SL"
+  pnl       Float    
+  hitPrice  Float
+  createdAt DateTime @default(now())
+}
